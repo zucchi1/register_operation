@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TinyCPUレジスタ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <!-- いま何をするか -->
+  <header class="guide">
+    <div class="step-no" id="stepNo">1</div>
+    <div class="step-text">
+      <div class="step-title"><span class="step-name" id="stepName"></span><span class="mode" id="mode"></span></div>
+      <div class="step-sub" id="stepSub"></div>
+    </div>
+    <button type="button" class="reset" id="resetBtn">最初から</button>
+    <!-- まちがえたときのヒント -->
+    <div class="hint" id="hint" hidden><span class="hint-tag">ヒント</span><span id="hintText"></span></div>
+  </header>
+
+  <!-- 目標・4つの命令・6つの装置 -->
+  <section class="mission">
+    <div class="goal"><span class="tag">目標</span><span><b>3 ＋ 5</b> の答えを <b>12番地</b> へ</span></div>
+    <div class="ops">
+      <span class="tag tag-orange">4つの命令</span>
+      <ul id="ops">
+        <li data-op="READ"><b>READ</b>読み出し</li>
+        <li data-op="ADD"><b>ADD</b>加算</li>
+        <li data-op="WRITE"><b>WRITE</b>保存</li>
+        <li data-op="STOP"><b>STOP</b>終了</li>
+      </ul>
+    </div>
+    <div class="devs"><span class="tag tag-orange">6つの装置</span><span class="dev-nums"><i>1</i>～<i>6</i></span></div>
+  </section>
+
+  <div class="stage">
+    <!-- CPU -->
+    <section class="cpu">
+      <h2 class="col-title">CPU</h2>
+
+      <!-- 制御装置：命令を取り出して、解読して、指示を出す -->
+      <div class="unit control">
+        <span class="unit-label">制御装置<small>命令をあつかう</small></span>
+        <div class="dev pc" data-node="pc">
+          <span class="dev-name"><i>1</i>プログラム<br>カウンタ</span>
+          <div class="pc-box"><output class="val"></output><span class="pc-plus" id="pcPlus">＋1</span></div>
+        </div>
+
+        <div class="dev wide" data-node="ir">
+          <span class="dev-name"><i>2</i>命令<br>レジスタ</span><output class="val"></output>
+        </div>
+        <div class="dev wide" data-node="dec">
+          <span class="dev-name"><i>3</i>命令<br>解読器</span><output class="val small"></output>
+        </div>
+      </div>
+
+      <!-- 演算装置：データを入れておいて、計算する -->
+      <div class="unit arith">
+      <span class="unit-label">演算装置<small>データをあつかう</small></span>
+      <div class="regs">
+        <i class="badge">4</i>
+        <div class="dev reg" data-node="reg-A"><span class="dev-name">レジスタA</span><output class="val"></output></div>
+        <div class="dev reg" data-node="reg-B"><span class="dev-name">レジスタB</span><output class="val"></output></div>
+        <div class="dev reg" data-node="reg-C"><span class="dev-name">レジスタC</span><output class="val"></output></div>
+        <div class="vdots"><span>⋮</span><span>⋮</span></div>
+      </div>
+
+      <div class="dev alu" data-node="alu">
+        <span class="dev-name"><i>5</i>演算<br>装置</span>
+        <div class="alu-shape">
+          <svg viewBox="0 0 200 84" preserveAspectRatio="none" aria-hidden="true">
+            <polygon points="2,2 82,2 100,26 118,2 198,2 134,82 66,82" />
+          </svg>
+          <output class="val"></output>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- 主記憶装置 -->
+    <section class="mem">
+      <h2 class="col-title"><i class="badge">6</i>主記憶装置</h2>
+      <div class="unit memory">
+        <span class="unit-label">記憶装置<small>命令とデータを入れておく</small></span>
+        <div class="mem-table" id="memTable">
+          <div class="mem-head"><span>番地</span><span>命令</span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<svg id="overlay" aria-hidden="true"></svg>
+
+<!-- 大事な場面で出すお知らせ -->
+<div class="modal-back" id="modalBack" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-icon" id="modalIcon"></div>
+    <h2 class="modal-title" id="modalTitle"></h2>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-actions" id="modalActions"></div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
