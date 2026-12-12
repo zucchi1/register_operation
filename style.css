@@ -130,7 +130,8 @@ h2, p { margin: 0; }
   cursor: pointer;
 }
 .reset:active { filter: brightness(.85); }
-.reset.pulse { color: #fff; background: var(--green); border-color: var(--green); }
+.reset.review { color: #fff; background: var(--green); border-color: var(--green); }
+.reset[hidden] { display: none; }
 
 /* ---------- 目標と4つの命令 ---------- */
 .mission {

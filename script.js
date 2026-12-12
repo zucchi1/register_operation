@@ -88,7 +88,6 @@
       log: [],     // 終わった命令の記録（最後のまとめ用）
       before: null // 命令を始めたときの状態（まとめ用）
     };
-    $("resetBtn").classList.remove("pulse");
     render();
   }
 
@@ -192,8 +191,9 @@
       if (showArrow) node(st.dst).classList.add("target");
     } else if (s.done) {
       setHeader("✓", "終了！", `<span>3 ＋ 5 ＝ 8 が</span>${chip("12番地")}<span>に保存されました</span>`, "done");
-      $("resetBtn").classList.add("pulse");
     }
+    // 終了後は「ふり返り」ボタンで、いつでもまとめに戻れる
+    $("reviewBtn").hidden = !(s.done && !s.busy);
     // まちがえたときのヒント（見本のときは矢印があるので出さない）
     const hint = !!st && s.misses >= 1 && !guided();
     $("hint").hidden = !hint;
@@ -315,8 +315,10 @@
     }
   }
 
-  // 全部終わった：ふり返り
+  // 全部終わった：ふり返り（「ふり返り」ボタンから何度でも開ける）
   function showFinish() {
+    s.busy = false;
+    $("reviewBtn").hidden = true;
     const rows = s.log.map((l) => `<tr><th>${l.addr}</th><td>${esc(l.t)}</td><td>${l.text}</td></tr>`).join("");
     showModal({
       icon: "✓", kind: "done",
@@ -326,7 +328,7 @@
       buttons: [
         { label: "矢印なしで挑戦", onClick: () => reset(true) },
         { label: "もう一度（見本あり）", style: "secondary", onClick: () => reset(false) },
-        { label: "閉じて画面を見る", style: "link", onClick: () => {} }
+        { label: "閉じて画面を見る", style: "link", onClick: render }
       ]
     });
   }
@@ -476,5 +478,6 @@
   if (document.fonts) document.fonts.ready.then(redraw);
 
   $("resetBtn").addEventListener("click", () => reset(false));
+  $("reviewBtn").addEventListener("click", showFinish);
   reset(false);
 })();
